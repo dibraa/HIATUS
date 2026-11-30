@@ -11,7 +11,7 @@ function load(file,modules) {
  const exports={};vm.runInNewContext(source,{exports,require:name=>{assert(name in modules,name);return modules[name];}});return exports;
 }
 test("optional dialog descriptions leave no empty paragraph or dangling ARIA reference",()=>{
- const {AdminDialog}=load("components/admin-dialog.tsx",{react:React,"react/jsx-runtime":jsxRuntime,"@/components/admin-icon":{AdminIcon:()=>React.createElement("svg",{"aria-hidden":true})}});
+ const {AdminDialog}=load("components/admin/admin-dialog.tsx",{react:React,"react/jsx-runtime":jsxRuntime,"@/components/admin/admin-icon":{AdminIcon:()=>React.createElement("svg",{"aria-hidden":true})}});
  const props={title:"Archived menu items",pending:false,onClose(){},children:React.createElement("table",null)};
  const plain=renderToStaticMarkup(React.createElement(AdminDialog,props));
  assert(!plain.includes('aria-describedby='));assert(!plain.includes('<p '));assert.match(plain,/Archived menu items/);
@@ -24,7 +24,7 @@ function signup(message) {
  const Field=({label,hint,error,hideLabel,...props})=>{void hideLabel;return React.createElement("label",null,label,React.createElement("input",props),hint,error);};
  const form=load("app/signup/signup-form.tsx",{
   react:{...React,useActionState:()=>[{error:null,success:message},()=>{},false]},"react/jsx-runtime":jsxRuntime,"next/navigation":{useRouter:()=>({push(){}})},
-  "@/app/actions/auth":{signUp(){}},"@/components/ui/field":{PasswordField:Field,TextField:Field,FormError:()=>null},"@/components/ui/button":{Button},"@/components/google-sign-in":{GoogleSignIn:()=>null},"@/lib/use-authentication-options":{useAuthenticationOptions:()=>({options:{google_enabled:false,recaptcha_enabled:false},error:null})},
+  "@/app/actions/auth":{signUp(){}},"@/components/ui/field":{PasswordField:Field,TextField:Field,FormError:()=>null},"@/components/ui/button":{Button},"@/components/auth/google-sign-in":{GoogleSignIn:()=>null},"@/lib/use-authentication-options":{useAuthenticationOptions:()=>({options:{google_enabled:false,recaptcha_enabled:false},error:null})},
  });
  return renderToStaticMarkup(React.createElement(form.SignupForm,{authentication:{options:null,error:null}}));
 }

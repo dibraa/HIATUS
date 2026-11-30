@@ -1,5 +1,5 @@
 import { ControlSkeleton } from "@/components/ui/skeleton";
-import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar, TwoLineCell } from "@/components/admin-skeletons";
+import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar, TwoLineCell } from "@/components/admin/admin-skeletons";
 
 /**
  * Users skeleton: header, then the accounts panel with the search / role /

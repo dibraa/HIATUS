@@ -7,7 +7,7 @@ function fixture(path='/menu'){
  const effects=[],events=new Map(),ref={current:null};let refreshes=0,reloads=0;
  const router={refresh:()=>refreshes++};
  const modules={'react':{useEffect:fn=>effects.push(fn),useRef:()=>ref},'react/jsx-runtime':{jsx:(type,props)=>({type,props})},'next/navigation':{usePathname:()=>path,useRouter:()=>router}};
- const exports={};const source=ts.transpileModule(fs.readFileSync(new URL('../src/components/site-chrome.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ const exports={};const source=ts.transpileModule(fs.readFileSync(new URL('../src/components/layout/site-chrome.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  vm.runInNewContext(source,{exports,require:name=>modules[name],window:{location:{reload:()=>reloads++},addEventListener:(name,fn)=>events.set(name,fn),removeEventListener:(name,fn)=>{if(events.get(name)===fn)events.delete(name);}}});
  return{render:kind=>exports.SiteChrome({kind,children:'signed-in',guest:'guest'}),effects,events,setPath:value=>{path=value},counts:()=>({refreshes,reloads})};
 }

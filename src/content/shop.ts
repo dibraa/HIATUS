@@ -1,4 +1,4 @@
-import exterior from "@/assets/shop/new/exterior.webp";
+import exterior from "@/assets/shop/exterior.webp";
 
 /**
  * The guest welcome page's words and pictures, kept out of the components so

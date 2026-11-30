@@ -1,4 +1,4 @@
-import { ActivityFiltersSkeleton, AdminPageHeaderSkeleton, AdminPaginationSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar, TwoLineCell } from "@/components/admin-skeletons";
+import { ActivityFiltersSkeleton, AdminPageHeaderSkeleton, AdminPaginationSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar, TwoLineCell } from "@/components/admin/admin-skeletons";
 
 /** Activity logs skeleton: header, the filter panel, then the log table and its pagination inside one panel. */
 export default function Loading() {

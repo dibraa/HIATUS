@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { StarRating } from "@/components/star-rating";
+import { StarRating } from "@/components/menu/star-rating";
 
 type Review = {
   rating: number;

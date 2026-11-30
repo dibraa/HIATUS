@@ -1,11 +1,11 @@
-import { PermissionProvider } from "@/components/permission-controls";
+import { PermissionProvider } from "@/components/shared/permission-controls";
 import { redirect } from "next/navigation";
 import { getCurrentUser, accessOf } from "@/lib/auth";
 import { isAdmin, isStaff } from "@/lib/roles";
-import { StaffSidebar } from "@/components/staff-sidebar";
-import { StaffNav } from "@/components/staff-nav";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SignOutButton } from "@/components/sign-out-button";
+import { StaffSidebar } from "@/components/staff/staff-sidebar";
+import { StaffNav } from "@/components/staff/staff-nav";
+import { ThemeProvider } from "@/components/layout/theme-provider";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { USE_MOCKS, MOCK_USER } from "@/lib/mock-staff-data";
 import "./staff.css";
 

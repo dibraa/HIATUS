@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AuthTicket } from "@/components/auth-ticket";
+import { AuthTicket } from "@/components/auth/auth-ticket";
 import { ResetPasswordForm } from "./reset-form";
 
 export const metadata: Metadata = {

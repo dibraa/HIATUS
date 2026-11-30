@@ -1,10 +1,10 @@
 "use client";
-import { usePermissions } from "@/components/permission-controls";
+import { usePermissions } from "@/components/shared/permission-controls";
 
 import { useEffect, useRef, useTransition } from "react";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
-import { AppToaster } from "@/components/app-toaster";
+import { AppToaster } from "@/components/layout/app-toaster";
 import { advanceOrderStatus } from "@/app/actions/staff";
 import {
   NEXT_STATUS,
@@ -14,7 +14,7 @@ import {
 import { orderCode } from "@/lib/format";
 import type { QueueOrder } from "@/types/staff";
 import { PaymentPanel, type PaymentThen } from "./pos/payment-panel";
-import { AdminIcon } from "@/components/admin-icon";
+import { AdminIcon } from "@/components/admin/admin-icon";
 
 /**
  * Focused payment for a ticket without leaving the three-lane counter.

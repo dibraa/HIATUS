@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OrderProgress } from "@/components/order-progress";
+import { OrderProgress } from "@/components/orders/order-progress";
 import { WaitEstimate } from "@/app/orders/[id]/wait-estimate";
 import { formatPrice, orderCode } from "@/lib/format";
 import type { ActiveOrder } from "@/lib/customer-data";

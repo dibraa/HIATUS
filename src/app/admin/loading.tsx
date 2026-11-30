@@ -1,5 +1,5 @@
 import { ControlSkeleton } from "@/components/ui/skeleton";
-import { AdminPageHeaderSkeleton, AdminStatSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar } from "@/components/admin-skeletons";
+import { AdminPageHeaderSkeleton, AdminStatSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar } from "@/components/admin/admin-skeletons";
 
 /** A panel heading beside its 44px "See all" link, baseline-aligned like the page's. */
 function PanelHeading({ className, width }: { className: string; width: string }) {

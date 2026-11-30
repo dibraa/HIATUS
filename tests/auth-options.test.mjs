@@ -16,7 +16,7 @@ function load(file, modules, globals = {}) {
   }).outputText;
   const exports = {};
   vm.runInNewContext(compiled, { exports, AbortSignal, Response, ...globals, require: name => {
-    if (name === "@/components/permission-controls") return { withPermission: (_key, Component) => Component };
+    if (name === "@/components/shared/permission-controls") return { withPermission: (_key, Component) => Component };
     assert(name in modules, `Unexpected dependency: ${name}`); return modules[name];
   } });
   return exports;
@@ -58,8 +58,8 @@ function login(authentication) {
     "@/components/ui/field": { TextField: input, PasswordField: input, FormError: ({ children }) => children ? React.createElement("p", { role: "alert" }, children) : null },
     "@/components/ui/button": { Button: ({ loading, ...props }) => { void loading; return React.createElement("button", props); } },
     "@/components/ui/text-link": { TextLink: ({ href, children }) => React.createElement("a", { href }, children) },
-    "@/components/google-sign-in": { GoogleSignIn: () => { googleMounts++; return React.createElement("div", { "data-provider": "google" }); } },
-    "@/components/login-captcha": { LoginCaptcha: () => { captchaMounts++; return React.createElement("div", { "data-provider": "captcha" }); } },
+    "@/components/auth/google-sign-in": { GoogleSignIn: () => { googleMounts++; return React.createElement("div", { "data-provider": "google" }); } },
+    "@/components/auth/login-captcha": { LoginCaptcha: () => { captchaMounts++; return React.createElement("div", { "data-provider": "captcha" }); } },
   });
   const html = renderToStaticMarkup(React.createElement(form.LoginForm, { authentication }));
   return { html, googleMounts, captchaMounts };

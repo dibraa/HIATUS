@@ -21,7 +21,7 @@ test("restricted workspace landing respects individual views and handles no-acce
  assert.deepEqual([...permission.pagePermission("/admin/orders/fixture/receipt")],["orders.view|finance.view"]);
 });
 test("UI permission boundaries hide forbidden actions and retain read-only forms",()=>{
- const controls=load("components/permission-controls.tsx",{react:React,"react/jsx-runtime":jsxRuntime});
+ const controls=load("components/shared/permission-controls.tsx",{react:React,"react/jsx-runtime":jsxRuntime});
  const Edit=controls.withPermission("menu.edit",()=>React.createElement("button",null,"Edit menu"));
  const Settings=controls.withPermission("settings.edit",()=>React.createElement("input",{defaultValue:"Saved shop"}),true);
  const html=renderToStaticMarkup(React.createElement(controls.PermissionProvider,{permissions:["menu.view","settings.view"]},React.createElement(React.Fragment,null,React.createElement(Edit),React.createElement(Settings))));

@@ -7,7 +7,7 @@ import { USE_MOCKS, MOCK_QUEUE } from "@/lib/mock-staff-data";
 import type { OrderItem } from "@/types/database";
 import type { QueueOrder } from "@/types/staff";
 import { QueueBoard } from "./queue-board";
-import { AutoRefresh } from "@/components/auto-refresh";
+import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { StaffPageHeading } from "./staff-page-heading";
 
 export const metadata: Metadata = { title: "Counter" };

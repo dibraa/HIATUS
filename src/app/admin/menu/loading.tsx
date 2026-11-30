@@ -1,5 +1,5 @@
 import { ControlSkeleton } from "@/components/ui/skeleton";
-import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminPaginationSkeleton, TextBar } from "@/components/admin-skeletons";
+import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminPaginationSkeleton, TextBar } from "@/components/admin/admin-skeletons";
 
 /**
  * Admin menu skeleton: header with its three actions, the filter panel, then

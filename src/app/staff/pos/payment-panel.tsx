@@ -1,5 +1,5 @@
 "use client";
-import { Permission, usePermissions } from "@/components/permission-controls";
+import { Permission, usePermissions } from "@/components/shared/permission-controls";
 
 import { useEffect, useState, useTransition } from "react";
 import toast from "react-hot-toast";

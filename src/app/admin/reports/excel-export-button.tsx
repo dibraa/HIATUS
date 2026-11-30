@@ -1,5 +1,5 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/field";

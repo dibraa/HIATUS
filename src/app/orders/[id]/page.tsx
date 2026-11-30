@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getServerToken } from "@/lib/server-token";
 import { apiJson } from "@/lib/api-client";
-import { OrderStatusBadge } from "@/components/order-status-badge";
-import { OrderProgress } from "@/components/order-progress";
+import { OrderStatusBadge } from "@/components/orders/order-status-badge";
+import { OrderProgress } from "@/components/orders/order-progress";
 import { Badge } from "@/components/ui/badge";
 import { formatPrice, formatDateTime, orderCode } from "@/lib/format";
 import { servingLabel } from "@/lib/sizes";
@@ -14,8 +14,8 @@ import type { NotificationPreferences, Order, OrderItem } from "@/types/database
 import { RatingForm } from "./rating-form";
 import { CancelButton } from "./cancel-button";
 import { WaitEstimate } from "./wait-estimate";
-import { AutoRefresh } from "@/components/auto-refresh";
-import { OrderAlerts } from "@/components/order-alerts";
+import { AutoRefresh } from "@/components/shared/auto-refresh";
+import { OrderAlerts } from "@/components/orders/order-alerts";
 import { DEFAULT_ALERT_PREFERENCES } from "@/lib/order-alerts";
 
 export const metadata: Metadata = { title: "Order details" };

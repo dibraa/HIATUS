@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdminPageHeader as PageHeader } from "@/components/admin-page-header";
+import { AdminPageHeader as PageHeader } from "@/components/admin/admin-page-header";
 import { MenuItemForm } from "../menu-item-form";
 
 export const metadata: Metadata = { title: "Add menu item" };

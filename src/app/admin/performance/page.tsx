@@ -1,8 +1,8 @@
 import { activityToday, activityRangeDates, activityDateError, readActivityFilters } from "@/lib/activity-filters";
 import type { Metadata } from "next";
-import { AdminPageHeader } from "@/components/admin-page-header";
-import { AdminStatCard } from "@/components/admin-stat-card";
-import { ActivityFilters } from "@/components/admin-activity-filters";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { AdminStatCard } from "@/components/admin/admin-stat-card";
+import { ActivityFilters } from "@/components/admin/admin-activity-filters";
 import { DataError } from "@/components/ui/data-error";
 import { Badge } from "@/components/ui/badge";
 import { apiJson } from "@/lib/api-client";

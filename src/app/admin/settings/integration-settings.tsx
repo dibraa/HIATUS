@@ -1,5 +1,5 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 import { useActionState, useState } from "react";
 import { saveIntegrationSettings } from "@/app/actions/settings";
 import { Button } from "@/components/ui/button";

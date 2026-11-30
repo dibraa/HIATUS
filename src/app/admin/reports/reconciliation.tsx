@@ -1,5 +1,5 @@
 "use client";
-import { usePermissions } from "@/components/permission-controls";
+import { usePermissions } from "@/components/shared/permission-controls";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";

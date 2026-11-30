@@ -1,5 +1,5 @@
 import { ControlSkeleton } from "@/components/ui/skeleton";
-import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminStatSkeleton, TextBar } from "@/components/admin-skeletons";
+import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminStatSkeleton, TextBar } from "@/components/admin/admin-skeletons";
 
 const TAB_WIDTHS = ["w-[4.5rem]", "w-28", "w-32", "w-44", "w-36"];
 

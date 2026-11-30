@@ -1,5 +1,5 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

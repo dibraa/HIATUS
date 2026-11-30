@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { GsapStagger } from "@/components/motion/gsap-stagger";
-import { MenuItemCard } from "@/components/menu-item-card";
-import { MenuFilters, buildHref } from "@/components/menu-filters";
-import { SearchField } from "@/components/search-field";
-import { OrderProgress } from "@/components/order-progress";
+import { MenuItemCard } from "@/components/menu/menu-item-card";
+import { MenuFilters, buildHref } from "@/components/menu/menu-filters";
+import { SearchField } from "@/components/menu/search-field";
+import { OrderProgress } from "@/components/orders/order-progress";
 import { TicketBar, TicketRail } from "@/components/menu/ticket";
 import { ButtonLink } from "@/components/ui/button";
-import { BackLink } from "@/components/back-link";
+import { BackLink } from "@/components/shared/back-link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getCurrentUser } from "@/lib/auth";
 import { getServerToken } from "@/lib/server-token";

@@ -9,9 +9,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 test("all seven credential editors remain locked and redact values", () => {
   const source = ts.transpileModule(readFileSync(new URL("../src/app/admin/settings/custom-credentials.tsx", import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const modules = {
-    "./credential-otp-dialog": { CredentialOtpDialog: () => null }, "@/components/login-captcha": { LoginCaptcha: () => null },
+    "./credential-otp-dialog": { CredentialOtpDialog: () => null }, "@/components/auth/login-captcha": { LoginCaptcha: () => null },
     react: React, "react/jsx-runtime": jsxRuntime,
-    "@/components/permission-controls": { withPermission: (_permission, Component) => Component },
+    "@/components/shared/permission-controls": { withPermission: (_permission, Component) => Component },
     "next/navigation": { useRouter: () => ({ refresh() {} }) },
     "@/components/ui/button": { Button: ({ loading, variant, ...props }) => { void loading; void variant; return React.createElement("button", props); } },
     "@/components/ui/field": { TextField: () => null, FormError: () => null }, "@/components/ui/modal": { Modal: () => null },

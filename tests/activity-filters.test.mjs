@@ -15,7 +15,7 @@ const filters=load("lib/activity-filters.ts");
 const period={from:"2026-11-01",to:"2026-11-07",timezone:"Asia/Manila"};
 const options={actors:[{id:"fixture",name:"Fixture staff"}],actions:["order.payment"]};
 function field({label,hideLabel,hint,error,...props}) {void hideLabel;void hint;void error;return React.createElement("label",null,label,React.createElement("input",props));}
-const {ActivityFilters}=load("components/admin-activity-filters.tsx",{react:React,"react/jsx-runtime":jsxRuntime,"next/navigation":{useRouter:()=>({push(){}}),usePathname:()=>"/admin/activity",useSearchParams:()=>null},"@/lib/activity":activity,"@/lib/activity-filters":filters,"@/components/ui/button":{Button:({children,...props})=>React.createElement("button",props,children)},"@/components/ui/field":{TextField:field,SelectField:({label,children,...props})=>React.createElement("label",null,label,React.createElement("select",props,children))}});
+const {ActivityFilters}=load("components/admin/admin-activity-filters.tsx",{react:React,"react/jsx-runtime":jsxRuntime,"next/navigation":{useRouter:()=>({push(){}}),usePathname:()=>"/admin/activity",useSearchParams:()=>null},"@/lib/activity":activity,"@/lib/activity-filters":filters,"@/components/ui/button":{Button:({children,...props})=>React.createElement("button",props,children)},"@/components/ui/field":{TextField:field,SelectField:({label,children,...props})=>React.createElement("label",null,label,React.createElement("select",props,children))}});
 test("activity filters survive the serialized query boundary and preserve encoded values",()=>{
  const query=new URLSearchParams({staff:"fixture",search:"latte&cream",action:"order.payment",status:"failure",range:"custom",from:period.from,to:period.to}).toString();
  const html=renderToStaticMarkup(React.createElement(ActivityFilters,{options,query:JSON.parse(JSON.stringify(query)),period,today:period.to}));
@@ -29,7 +29,7 @@ test("both activity server pages send a plain query string to client filters",as
  for(const page of ["activity","performance"]){
   const paths=page==="activity"?["AdminPageHeader","ActivityFilters","AdminPagination","Badge","DataError"]:["AdminPageHeader","AdminStatCard","ActivityFilters","DataError","Badge","PeriodSummary"];
   const modules={"react/jsx-runtime":jsxRuntime,"@/lib/activity":activity,"@/lib/activity-filters":filters,"@/lib/format":{formatDateTime:v=>v},"@/lib/server-token":{getServerToken:async()=>"fixture"},"@/lib/api-client":{apiJson:async path=>path==="/activity/options"?options:path.startsWith("/activity/metrics")?metrics:{items:[],total:0,page:1,page_size:25,period}}};
-  const imports={AdminPageHeader:"@/components/admin-page-header",AdminPagination:"@/components/admin-pagination",AdminStatCard:"@/components/admin-stat-card",ActivityFilters:"@/components/admin-activity-filters",Badge:"@/components/ui/badge",DataError:"@/components/ui/data-error",PeriodSummary:"./period-summary"};
+  const imports={AdminPageHeader:"@/components/admin/admin-page-header",AdminPagination:"@/components/admin/admin-pagination",AdminStatCard:"@/components/admin/admin-stat-card",ActivityFilters:"@/components/admin/admin-activity-filters",Badge:"@/components/ui/badge",DataError:"@/components/ui/data-error",PeriodSummary:"./period-summary"};
   for(const name of paths)modules[imports[name]]={[name]:name==="ActivityFilters"?Filter:Stub};
   const loaded=load("app/admin/"+page+"/page.tsx",modules);
   const tree=await loaded.default({searchParams:Promise.resolve({staff:"fixture",from:period.from,to:period.to})});

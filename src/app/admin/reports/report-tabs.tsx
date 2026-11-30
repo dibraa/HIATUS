@@ -1,5 +1,5 @@
 "use client";
-import { usePermissions } from "@/components/permission-controls";
+import { usePermissions } from "@/components/shared/permission-controls";
 import { useState } from "react";
 import Link from "next/link";
 import type { ReportView } from "@/lib/finance";

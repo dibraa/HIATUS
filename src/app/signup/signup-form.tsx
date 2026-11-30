@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { signUp, type AuthState } from "@/app/actions/auth";
 import { PasswordField, TextField, FormError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
-import { GoogleSignIn } from "@/components/google-sign-in";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
 import type { getAuthenticationOptions } from "@/lib/authentication-options";
 import { useAuthenticationOptions } from "@/lib/use-authentication-options";
 

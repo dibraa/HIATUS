@@ -6,8 +6,8 @@ import { signIn, verifyAdminMfa, type AuthState } from "@/app/actions/auth";
 import { PasswordField, TextField, FormError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
-import { GoogleSignIn } from "@/components/google-sign-in";
-import { LoginCaptcha } from "@/components/login-captcha";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
+import { LoginCaptcha } from "@/components/auth/login-captcha";
 import type { getAuthenticationOptions } from "@/lib/authentication-options";
 import { useAuthenticationOptions } from "@/lib/use-authentication-options";
 

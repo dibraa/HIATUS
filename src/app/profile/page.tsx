@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { AccountWorkspace } from "./account-workspace";
 import { ReviewPagination } from "./review-pagination";
-import { StarRating } from "@/components/star-rating";
+import { StarRating } from "@/components/menu/star-rating";
 import { DataError } from "@/components/ui/data-error";
 import { formatDate } from "@/lib/format";
 import { ROLE_LABELS } from "@/lib/roles";

@@ -4,14 +4,14 @@ import { getServerToken } from "@/lib/server-token";
 import { apiJson } from "@/lib/api-client";
 import { formatPrice } from "@/lib/format";
 import { priceForSize } from "@/lib/sizes";
-import { RatingSummary } from "@/components/star-rating";
-import { MenuItemCard } from "@/components/menu-item-card";
+import { RatingSummary } from "@/components/menu/star-rating";
+import { MenuItemCard } from "@/components/menu/menu-item-card";
 import { ProductImage } from "@/components/ui/product-image";
 import { aggregateRatings } from "@/lib/ratings";
 import type { MenuItem, Rating } from "@/types/database";
-import { FavoriteButton } from "@/components/favorite-button";
+import { FavoriteButton } from "@/components/menu/favorite-button";
 import { getCurrentUser } from "@/lib/auth";
-import { BackLink } from "@/components/back-link";
+import { BackLink } from "@/components/shared/back-link";
 import { AddToCart } from "./add-to-cart";
 import { ReviewCard } from "./review-card";
 

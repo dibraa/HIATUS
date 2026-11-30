@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getServerToken } from "@/lib/server-token";
 import { apiJson } from "@/lib/api-client";
 import { getCurrentUser } from "@/lib/auth";
-import { AdminPageHeader as PageHeader } from "@/components/admin-page-header";
+import { AdminPageHeader as PageHeader } from "@/components/admin/admin-page-header";
 import type { Role } from "@/types/database";
 import { TeamTable } from "./team-table";
 

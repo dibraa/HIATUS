@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ReceiptSettingsForm } from "./receipt-settings";
 import { SettingsNavigation } from "./settings-navigation";
-import { AdminPageHeader as PageHeader } from "@/components/admin-page-header";
+import { AdminPageHeader as PageHeader } from "@/components/admin/admin-page-header";
 import { Badge } from "@/components/ui/badge";
 import { getSettings, isOpenNow } from "@/lib/settings";
 import { IntegrationSettingsForm } from "./integration-settings";

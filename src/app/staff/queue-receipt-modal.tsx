@@ -1,12 +1,12 @@
 "use client";
-import { usePermissions } from "@/components/permission-controls";
+import { usePermissions } from "@/components/shared/permission-controls";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
-import { AppToaster } from "@/components/app-toaster";
+import { AppToaster } from "@/components/layout/app-toaster";
 import {
   advanceOrderStatus,
   flagSpecialRequest,

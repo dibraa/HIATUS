@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckboxField, FormError, FormSuccess } from "@/components/ui/field";
-import { PushToggle } from "@/components/push-toggle";
+import { PushToggle } from "@/components/orders/push-toggle";
 import { saveNotificationPreferences } from "@/app/actions/account";
 import type { NotificationPreferences } from "@/types/database";
 

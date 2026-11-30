@@ -1,4 +1,4 @@
-import { TextBar } from "@/components/admin-skeletons";
+import { TextBar } from "@/components/admin/admin-skeletons";
 
 /** A label / value row of the receipt's definition lists. */
 function Row({ label, value }: { label: string; value: string }) {

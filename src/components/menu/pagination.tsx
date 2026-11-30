@@ -1,5 +1,5 @@
 import { Button, ButtonLink } from "@/components/ui/button";
-import { buildHref, type MenuFilterState } from "@/components/menu-filters";
+import { buildHref, type MenuFilterState } from "@/components/menu/menu-filters";
 
 export function MenuPagination({ page, pages, state }: {
   page: number;

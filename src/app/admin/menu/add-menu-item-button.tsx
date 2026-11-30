@@ -1,11 +1,11 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
-import { AdminIcon } from "@/components/admin-icon";
+import { AdminIcon } from "@/components/admin/admin-icon";
 import { MenuItemForm } from "./menu-item-form";
 
 function AddMenuItemButtonContent({ children = "Add item" }: { children?: React.ReactNode }) {

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { SiteChrome } from "@/components/site-chrome";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { Anton, Oswald, JetBrains_Mono, Geist } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/providers";
-import { Navbar } from "@/components/navbar";
-import { MainContent } from "@/components/main-content";
-import { SiteFooter } from "@/components/site-footer";
-import { FooterVisibility } from "@/components/footer-visibility";
-import { CustomerTabBar } from "@/components/customer-tab-bar";
+import { Providers } from "@/components/layout/providers";
+import { Navbar } from "@/components/layout/navbar";
+import { MainContent } from "@/components/layout/main-content";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { FooterVisibility } from "@/components/layout/footer-visibility";
+import { CustomerTabBar } from "@/components/layout/customer-tab-bar";
 import { getCurrentUser, accessOf } from "@/lib/auth";
 import { isStaffOnly } from "@/lib/roles";
 

@@ -1,5 +1,5 @@
 import { ControlSkeleton } from "@/components/ui/skeleton";
-import { AdminFieldSkeleton, AdminPageHeaderSkeleton, BadgeSkeleton, TextBar } from "@/components/admin-skeletons";
+import { AdminFieldSkeleton, AdminPageHeaderSkeleton, BadgeSkeleton, TextBar } from "@/components/admin/admin-skeletons";
 
 const NAV_WIDTHS = ["w-16", "w-[4.5rem]", "w-24", "w-24", "w-24", "w-24"];
 

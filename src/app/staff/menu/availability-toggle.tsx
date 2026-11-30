@@ -1,5 +1,5 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 
 import { useTransition, type ReactNode } from "react";
 import toast from "react-hot-toast";

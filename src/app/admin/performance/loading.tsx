@@ -1,4 +1,4 @@
-import { ActivityFiltersSkeleton, AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminStatSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar } from "@/components/admin-skeletons";
+import { ActivityFiltersSkeleton, AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminStatSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar } from "@/components/admin/admin-skeletons";
 
 const COUNT_COLUMNS = [{ head: "w-12" }, { head: "w-10" }, { head: "w-10" }];
 

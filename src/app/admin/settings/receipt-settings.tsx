@@ -1,5 +1,5 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 import { useActionState, useState } from "react";
 import { saveReceiptSettings } from "@/app/actions/settings";
 import { CheckboxField, FormError, FormSuccess } from "@/components/ui/field";

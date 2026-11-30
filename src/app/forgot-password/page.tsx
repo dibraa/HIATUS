@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AuthTicket } from "@/components/auth-ticket";
+import { AuthTicket } from "@/components/auth/auth-ticket";
 import { ForgotPasswordForm } from "./forgot-form";
 
 export const metadata: Metadata = { title: "Reset your password" };

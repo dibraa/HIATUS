@@ -1,5 +1,5 @@
 "use client";
-import { usePermissions } from "@/components/permission-controls";
+import { usePermissions } from "@/components/shared/permission-controls";
 
 import { useActionState, useState, useEffect, type ChangeEvent } from "react";
 import { saveMenuItem, type MenuFormState } from "@/app/actions/menu";

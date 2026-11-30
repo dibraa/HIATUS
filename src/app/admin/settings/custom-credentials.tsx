@@ -1,5 +1,5 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { Modal } from "@/components/ui/modal";
 import { readCredentialSettings, saveCredentialSettings, requestCredentialOtp, verifyCredentialOtp, unlockCredentialSettings, lockCredentialSettings } from "@/app/actions/credentials";
 import type { CredentialProvider, CredentialStatus, CredentialOtp, CredentialAccess, LockedCredentialStatus, UnlockedCredentialStatus } from "@/lib/credential-settings";
 import { CredentialOtpDialog } from "./credential-otp-dialog";
-import { LoginCaptcha } from "@/components/login-captcha";
+import { LoginCaptcha } from "@/components/auth/login-captcha";
 
 const fields: Record<CredentialProvider, { key: string; label: string; secret?: boolean; hint?: string; optional?: boolean }[]> = {
   cloudinary: [{ key: "cloud_name", label: "Cloud name" }, { key: "api_key", label: "API key", secret: true }, { key: "api_secret", label: "API secret", secret: true }],

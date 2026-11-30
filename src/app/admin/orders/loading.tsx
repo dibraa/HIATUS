@@ -1,4 +1,4 @@
-import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminPaginationSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar, TwoLineCell } from "@/components/admin-skeletons";
+import { AdminFieldSkeleton, AdminPageHeaderSkeleton, AdminPaginationSkeleton, AdminTableSkeleton, BadgeSkeleton, TextBar, TwoLineCell } from "@/components/admin/admin-skeletons";
 
 const XS = (width: string) => <span className="text-xs"><TextBar width={width} /></span>;
 

@@ -12,7 +12,7 @@ function load(file) {
   return exports;
 }
 const { menuPage } = load('../src/lib/menu-pagination.ts');
-const { buildHref } = load('../src/components/menu-filters.tsx');
+const { buildHref } = load('../src/components/menu/menu-filters.tsx');
 test('41 products produce four non-overlapping pages with twelve items except the last', () => {
   const products = Array.from({ length: 41 }, (_, i) => i);
   const selected = [];

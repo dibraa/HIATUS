@@ -3,7 +3,7 @@ import { getServerToken } from "@/lib/server-token";
 import { apiJson } from "@/lib/api-client";
 import { PageHeader } from "@/components/ui/page-header";
 import { DataError } from "@/components/ui/data-error";
-import { NotificationList } from "@/components/notification-list";
+import { NotificationList } from "@/components/orders/notification-list";
 import { ButtonLink } from "@/components/ui/button";
 import type { OrderNotification } from "@/types/database";
 import { getCurrentUser } from "@/lib/auth";

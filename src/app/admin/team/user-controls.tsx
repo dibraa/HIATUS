@@ -1,5 +1,5 @@
 "use client";
-import { Permission, withPermission } from "@/components/permission-controls";
+import { Permission, withPermission } from "@/components/shared/permission-controls";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -7,8 +7,8 @@ import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
 import { setAccountActive, updateStaffCredentials, updateUserRole } from "@/app/actions/admin";
-import { AdminDialog as AccountDialog } from "@/components/admin-dialog";
-import { InlineFormError as FormError } from "@/components/inline-form-error";
+import { AdminDialog as AccountDialog } from "@/components/admin/admin-dialog";
+import { InlineFormError as FormError } from "@/components/shared/inline-form-error";
 import { PhoneField } from "@/components/ui/phone-field";
 import { ROLE_LABELS } from "@/lib/roles";
 import type { Role, TeamMember } from "@/types/database";

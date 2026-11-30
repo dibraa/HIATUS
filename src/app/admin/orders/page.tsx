@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { AutoRefresh } from "@/components/auto-refresh";
+import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { getServerToken } from "@/lib/server-token";
 import { apiJson } from "@/lib/api-client";
-import { AdminPageHeader as PageHeader } from "@/components/admin-page-header";
-import { OrderStatusBadge } from "@/components/order-status-badge";
+import { AdminPageHeader as PageHeader } from "@/components/admin/admin-page-header";
+import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DataError } from "@/components/ui/data-error";
@@ -12,7 +12,7 @@ import { servingLabel } from "@/lib/sizes";
 import { ORDER_TYPE_LABELS, PAYMENT_STATUS_LABELS } from "@/lib/order-meta";
 import type { OrderItem, OrderStatus, OrderType, PaymentStatus } from "@/types/database";
 import { OrderStatusFilter } from "./order-status-filter";
-import { AdminPagination } from "@/components/admin-pagination";
+import { AdminPagination } from "@/components/admin/admin-pagination";
 
 export const metadata: Metadata = { title: "Orders" };
 export const dynamic = "force-dynamic";

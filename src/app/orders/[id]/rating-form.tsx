@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import toast from "react-hot-toast";
-import { StarRating } from "@/components/star-rating";
+import { StarRating } from "@/components/menu/star-rating";
 import { TextAreaField } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { submitRating } from "@/app/actions/orders";

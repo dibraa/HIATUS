@@ -183,9 +183,6 @@
 .admin-team-inline-form form { width: auto; max-width: 100%; }
 .admin-team-add-row { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; }
 .admin-team-add-row :is(button, select) { min-height: 2.75rem; }
-.admin-team-action-menu { position: fixed; inset: auto; margin: 0; width: min(17rem, calc(100vw - 1rem)); max-height: calc(100dvh - 1rem); overflow-y: auto; padding: .75rem; border: 1px solid var(--hi-line); border-radius: .75rem; background: var(--hi-card); color: var(--hi-ink); box-shadow: var(--hi-shadow-lg); }
-.admin-team-action-menu:not(:popover-open) { display: none; }
-.admin-team-action-menu > button { min-height: 2.75rem; }
 .admin-settings-status { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1.5rem; font-size: .8125rem; }
 .admin-settings-layout { display: grid; grid-template-columns: 11rem minmax(0,1fr); gap: 2rem; align-items: start; }
 .admin-settings-nav { position: sticky; top: 1.5rem; display: grid; gap: .25rem; }

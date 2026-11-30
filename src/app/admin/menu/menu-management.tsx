@@ -1,12 +1,12 @@
 "use client";
-import { withPermission } from "@/components/permission-controls";
+import { withPermission } from "@/components/shared/permission-controls";
 
 import { useActionState, useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { manageCategory, toggleMenuItem } from "@/app/actions/menu";
 import { Button } from "@/components/ui/button";
-import { AdminIcon } from "@/components/admin-icon";
+import { AdminIcon } from "@/components/admin/admin-icon";
 import { TextField, FormError, FormSuccess } from "@/components/ui/field";
 import type { MenuItem } from "@/types/database";
 import { MenuItemForm } from "./menu-item-form";

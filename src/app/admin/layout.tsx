@@ -1,9 +1,9 @@
-import { PermissionProvider } from "@/components/permission-controls";
+import { PermissionProvider } from "@/components/shared/permission-controls";
 import { redirect } from "next/navigation";
 import { getCurrentUser, accessOf } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
-import { AdminSidebar } from "@/components/admin-sidebar";
-import { AdminBackButton } from "@/components/admin-back-button";
+import { AdminSidebar } from "@/components/admin/admin-sidebar";
+import { AdminBackButton } from "@/components/admin/admin-back-button";
 import "./admin.css";
 
 export default async function AdminLayout({

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { AuthTicket } from "@/components/auth-ticket";
+import { AuthTicket } from "@/components/auth/auth-ticket";
 import { TextLink } from "@/components/ui/text-link";
 import { ControlSkeleton, FieldSkeleton } from "@/components/ui/skeleton";
 import { LoginForm } from "./login-form";

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroImage from "@/assets/shop/new/ahhhhh.jpeg";
+import heroImage from "@/assets/shop/ahhhhh.jpeg";
 import { ButtonLink } from "@/components/ui/button";
 import { doorStatus } from "@/components/welcome-v2/door-status";
 import { HeroStage } from "@/components/welcome-v2/hero-stage";

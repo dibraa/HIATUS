@@ -1,11 +1,11 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AdminDialog } from "@/components/admin-dialog";
+import { AdminDialog } from "@/components/admin/admin-dialog";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
-import { InlineFormError as FormError } from "@/components/inline-form-error";
-import { usePermissions } from "@/components/permission-controls";
+import { InlineFormError as FormError } from "@/components/shared/inline-form-error";
+import { usePermissions } from "@/components/shared/permission-controls";
 import { catalog } from "@/lib/permissions";
 import { readUserPermissions, saveUserPermissions, type AccountPermissions } from "@/app/actions/admin";
 

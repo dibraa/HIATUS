@@ -68,7 +68,7 @@ test("gsap bootstrap registers useGSAP + ScrollTrigger and exposes reduced-motio
 });
 
 test("OrderProgress renders accessible SSR markup with progress bars and hides cancelled orders", () => {
-  const { OrderProgress } = load("components/order-progress.tsx", {
+  const { OrderProgress } = load("components/orders/order-progress.tsx", {
     react: React,
     "react/jsx-runtime": jsxRuntime,
     "@/lib/gsap": gsapStub,
@@ -87,7 +87,7 @@ test("OrderProgress renders accessible SSR markup with progress bars and hides c
 
 test("CartBadge renders accessible SSR counts only after hydration", () => {
   let cartState = { totalItems: 3, hydrated: false };
-  const { CartBadge } = load("components/cart-badge.tsx", {
+  const { CartBadge } = load("components/menu/cart-badge.tsx", {
     react: React,
     "react/jsx-runtime": jsxRuntime,
     "next/link": {
@@ -132,7 +132,7 @@ test("GsapStagger and GsapLineDraw keep children visible in SSR HTML", () => {
 });
 
 test("GuestWelcomeV2 renders without experimental ViewTransition wrapper", () => {
-  const stub = (label) => () => React.createElement("section", null, label);
+  const stub = (label) => function StubSection() { return React.createElement("section", null, label); };
   const { GuestWelcomeV2 } = load("components/welcome-v2/guest-welcome-v2.tsx", {
     react: { ...React, ViewTransition: undefined },
     "react/jsx-runtime": jsxRuntime,

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { GsapStagger } from "@/components/motion/gsap-stagger";
-import { MenuItemCard } from "@/components/menu-item-card";
+import { MenuItemCard } from "@/components/menu/menu-item-card";
 import { CategoryBlocks } from "@/components/home/category-blocks";
 import { LiveOrderCard } from "@/components/home/live-order-card";
 import { UsualOrders } from "@/components/home/usual-orders";

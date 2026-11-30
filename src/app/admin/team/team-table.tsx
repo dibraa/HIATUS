@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { TextField, SelectField } from "@/components/ui/field";
 import type { Role } from "@/types/database";
 import { CreateStaffForm } from "./team-controls";
-import { Permission } from "@/components/permission-controls";
+import { Permission } from "@/components/shared/permission-controls";
 import { PermissionsEditor } from "./permissions-editor";
 import { UserRoleSelect, EditUserButton, AccountStatusButton } from "./user-controls";
 

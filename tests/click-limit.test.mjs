@@ -14,7 +14,7 @@ function setup({ offline = false } = {}) {
     "react-hot-toast": { __esModule: true, default: { error: (message, options) => state.toasts.push({ message, id: options.id }) } },
   };
   const exports = {};
-  vm.runInNewContext(compile("components/click-limit.tsx"), {
+  vm.runInNewContext(compile("components/shared/click-limit.tsx"), {
     exports, require: name => modules[name], Math, JSON,
     Date: { now: () => state.now },
     fetch: async (url, init) => {

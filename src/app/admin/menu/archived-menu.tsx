@@ -1,10 +1,10 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AdminDialog } from "@/components/admin-dialog";
+import { AdminDialog } from "@/components/admin/admin-dialog";
 import { Button } from "@/components/ui/button";
-import { InlineFormError as FormError } from "@/components/inline-form-error";
-import { Permission } from "@/components/permission-controls";
+import { InlineFormError as FormError } from "@/components/shared/inline-form-error";
+import { Permission } from "@/components/shared/permission-controls";
 import { formatPrice, formatDateTime } from "@/lib/format";
 import { archiveMenuItem, readArchivedMenu, type ArchivedPage, type ArchivedItem } from "@/app/actions/menu";
 

@@ -1,4 +1,4 @@
-import { AuthTicket } from "@/components/auth-ticket";
+import { AuthTicket } from "@/components/auth/auth-ticket";
 import { ControlSkeleton, FieldSkeleton } from "@/components/ui/skeleton";
 
 /** Forgot-password skeleton — the real collage ticket, with the email field,

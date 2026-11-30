@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ButtonLink } from "@/components/ui/button";
 import { Hairline } from "@/components/ui/hairline";
-import { MenuItemCard } from "@/components/menu-item-card";
+import { MenuItemCard } from "@/components/menu/menu-item-card";
 import { aggregateRatings } from "@/lib/ratings";
 import type { MenuItem, OrderPreset, Rating } from "@/types/database";
 import { PresetList } from "./preset-list";
