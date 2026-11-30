@@ -7,7 +7,7 @@ test('fixed serving uses printed price and label while legacy sizes remain uncha
 });
 test('fixed metadata survives the cart storage migration',()=>{
  const cartSource=ts.transpileModule(readFileSync(new URL('../src/lib/cart-context.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText.replace('function migrateStoredLines(raw) {','exports.migrateStoredLines = migrateStoredLines;\nfunction migrateStoredLines(raw) {');
- const exports={};vm.runInNewContext(cartSource,{exports,require(name){if(name==='react')return{createContext:()=>({})};if(name==='react/jsx-runtime')return{};if(name==='./integration-client')return{};if(name==='@/lib/sizes')return sizes;throw Error(name);}});
+ const exports={};vm.runInNewContext(cartSource,{exports,require(name){if(name==='react')return{createContext:()=>({})};if(name==='react/jsx-runtime')return{};if(name==='./integration-client')return{};if(name==='./checkout-attempt')return{};if(name==='@/lib/sizes')return sizes;throw Error(name);}});
  const [line]=exports.migrateStoredLines([{menuItemId:'fixed',name:'Noodles',price:380,quantity:2,size:'L',pricing_mode:'fixed',serving_label:'2–3 persons',item_type:'food'}]);assert.equal(line.size,'M');assert.equal(line.serving_label,'2–3 persons');assert.equal(line.item_type,'food');assert.equal(line.price,380);
  const [old]=exports.migrateStoredLines([{menuItemId:'old',name:'Latte',price:85,quantity:1,size:'S'}]);assert.equal(old.size,'S');assert.equal(old.pricing_mode,'sized');
 });

@@ -1,4 +1,3 @@
-import { ViewTransition } from "react";
 import { DrinkBuilder } from "@/components/welcome-v2/drink-builder";
 import { DrinkParade } from "@/components/welcome-v2/drink-parade";
 import { HeroV2 } from "@/components/welcome-v2/hero-v2";
@@ -57,16 +56,13 @@ export function GuestWelcomeV2({
   ];
 
   return (
-    // Cross-fades the page in and out on navigation to and from `/` (browser default animation).
-    <ViewTransition>
-      <div className={`full-bleed -my-8 sm:-my-10 ${styles.page}`}>
-        <HeroV2 open={open} today={today} />
-        {favorites.length > 0 && <DrinkParade drinks={favorites} />}
-        {favorites.length > 0 && <DrinkBuilder drinks={favorites} />}
-        {reviews.length > 0 && <ReviewsMarquee reviews={reviews} />}
-        <VisitV2 open={open} hours={settings.businessHours} today={today} />
-        <SectionNav sections={sections} />
-      </div>
-    </ViewTransition>
+    <div className={`full-bleed -my-8 sm:-my-10 ${styles.page}`}>
+      <HeroV2 open={open} today={today} />
+      {favorites.length > 0 && <DrinkParade drinks={favorites} />}
+      {favorites.length > 0 && <DrinkBuilder drinks={favorites} />}
+      {reviews.length > 0 && <ReviewsMarquee reviews={reviews} />}
+      <VisitV2 open={open} hours={settings.businessHours} today={today} />
+      <SectionNav sections={sections} />
+    </div>
   );
 }

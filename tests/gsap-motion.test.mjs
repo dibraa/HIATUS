@@ -130,3 +130,32 @@ test("GsapStagger and GsapLineDraw keep children visible in SSR HTML", () => {
   );
   assert.match(chartHtml, /polyline/);
 });
+
+test("GuestWelcomeV2 renders without experimental ViewTransition wrapper", () => {
+  const stub = (label) => () => React.createElement("section", null, label);
+  const { GuestWelcomeV2 } = load("components/welcome-v2/guest-welcome-v2.tsx", {
+    react: { ...React, ViewTransition: undefined },
+    "react/jsx-runtime": jsxRuntime,
+    "@/components/welcome-v2/hero-v2": { HeroV2: stub("HeroV2") },
+    "@/components/welcome-v2/drink-parade": { DrinkParade: stub("DrinkParade") },
+    "@/components/welcome-v2/drink-builder": { DrinkBuilder: stub("DrinkBuilder") },
+    "@/components/welcome-v2/reviews-marquee": { ReviewsMarquee: stub("ReviewsMarquee") },
+    "@/components/welcome-v2/section-nav": { SectionNav: stub("SectionNav") },
+    "@/components/welcome-v2/visit-v2": { VisitV2: stub("VisitV2") },
+    "@/lib/customer-data": { popularItems: () => [] },
+    "@/lib/ratings": { aggregateRatings: () => new Map() },
+    "@/lib/settings": { isOpenNow: () => ({ open: true, today: null }) },
+    "./welcome-v2.module.css": { default: { page: "welcome-page" } },
+  });
+
+  const html = renderToStaticMarkup(
+    React.createElement(GuestWelcomeV2, {
+      settings: { loaded: true, businessHours: [], availability: { open: true } },
+      items: [],
+      ratings: [],
+    })
+  );
+  assert.match(html, /class="full-bleed -my-8 sm:-my-10 welcome-page"/);
+  assert.match(html, /HeroV2/);
+  assert.match(html, /VisitV2/);
+});
