@@ -3,17 +3,24 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { gsap, useGSAP, HIATUS_DUR, HIATUS_EASE, MOTION_MEDIA } from "@/lib/gsap";
+import { gsap, useGSAP, HIATUS_EASE, MOTION_MEDIA } from "@/lib/gsap";
 import { usePermissions } from "@/components/shared/permission-controls";
 import { EmptyState } from "@/components/ui/empty-state";
 import { advanceOrderStatus } from "@/app/actions/staff";
 import { orderCode } from "@/lib/format";
 import { ACTIVE_STATUSES } from "@/lib/order-meta";
-import { IncomingOrders } from "./incoming-orders";
 import { QueueCard, READY_CLEARS_AFTER } from "./queue-card";
 import { QueueReceiptModal } from "./queue-receipt-modal";
 import { OrderDetail } from "./order-detail";
 import type { QueueOrder } from "@/types/staff";
+
+function isActiveOrder(o: QueueOrder) {
+  return (
+    ACTIVE_STATUSES.includes(o.status) &&
+    o.payment_status !== "refunded" &&
+    o.payment_status !== "voided"
+  );
+}
 
 const LANES = [
   { status: "pending", label: "New", description: "Pay to start" },
@@ -45,8 +52,7 @@ export function QueueBoard({
   const boardRef = useRef<HTMLDivElement>(null);
   const cleared = useRef(new Set<string>());
   const searchRef = useRef<HTMLInputElement>(null);
-  const [shown, setShown] = useState(() => new Set(orders.map((o) => o.id)));
-  const [admittedBatch, setAdmittedBatch] = useState<{ ids: string[]; seq: number }>({ ids: [], seq: 0 });
+  const seenIdsRef = useRef<Set<string> | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(referencedOrderId ?? null);
   const [panel, setPanel] = useState<"payment" | "actions">("payment");
   const [busy, setBusy] = useState(false);
@@ -59,17 +65,12 @@ export function QueueBoard({
         ? "history"
         : "active";
   const unpaidOnly = stage === "unpaid" || payment === "unpaid";
-  const isActive = (o: QueueOrder) =>
-    ACTIVE_STATUSES.includes(o.status) &&
-    o.payment_status !== "refunded" &&
-    o.payment_status !== "voided";
   const matches = (o: QueueOrder, view: string) =>
     view === "active"
-      ? isActive(o)
+      ? isActiveOrder(o)
       : view === "paid"
         ? o.payment_status === "paid"
-        : !isActive(o);
-  const incoming = orders.filter((o) => isActive(o) && !shown.has(o.id));
+        : !isActiveOrder(o);
   const term = query.trim().toLowerCase();
   const filtered = orders
     .filter((o) => matches(o, current))
@@ -78,7 +79,6 @@ export function QueueBoard({
         !unpaidOnly ||
         (o.payment_status === "unpaid" && o.status !== "cancelled"),
     )
-    .filter((o) => current !== "active" || shown.has(o.id))
     .filter(
       (o) =>
         payment !== "reversed" ||
@@ -127,12 +127,24 @@ export function QueueBoard({
     }
   }, [orders, now, can]);
 
-  // Crisp arrival cue only for newly admitted tickets — never slows initial queue load.
+  // Crisp arrival cue only for newly arrived tickets — never slows initial queue load.
   useGSAP(
     () => {
       const root = boardRef.current;
-      if (!root || admittedBatch.ids.length === 0) return;
-      const targets = admittedBatch.ids
+      if (!seenIdsRef.current) {
+        seenIdsRef.current = new Set(orders.map((o) => o.id));
+        return;
+      }
+      const seen = seenIdsRef.current;
+      const arrivedIds: string[] = [];
+      for (const o of orders) {
+        if (!seen.has(o.id)) {
+          seen.add(o.id);
+          if (isActiveOrder(o)) arrivedIds.push(o.id);
+        }
+      }
+      if (!root || arrivedIds.length === 0) return;
+      const targets = arrivedIds
         .map((id) => root.querySelector<HTMLElement>(`[data-ticket-id="${CSS.escape(id)}"]`))
         .filter((el): el is HTMLElement => el !== null);
       if (targets.length === 0) return;
@@ -159,7 +171,7 @@ export function QueueBoard({
 
       return () => mm.revert();
     },
-    { scope: boardRef, dependencies: [admittedBatch] }
+    { scope: boardRef, dependencies: [orders] }
   );
 
   function href(view: string, unpaid = false) {
@@ -300,21 +312,6 @@ export function QueueBoard({
           )}
         </form>
       )}
-      <p className="sr-only" role="status">
-        {incoming.length
-          ? `${incoming.length} new orders waiting to be shown.`
-          : ""}
-      </p>
-      <IncomingOrders
-        incoming={incoming}
-        onShow={() => {
-          const newIds = incoming.map((o) => o.id);
-          setShown(new Set(orders.map((o) => o.id)));
-          if (newIds.length > 0) {
-            setAdmittedBatch((prev) => ({ ids: newIds, seq: prev.seq + 1 }));
-          }
-        }}
-      />
       {current === "active" ? (
         <div className="counter-lanes">
           {LANES.map((lane) => {
