@@ -94,7 +94,11 @@ const SIZES: Record<ButtonSize, string> = {
   lg: "h-12 px-6 text-sm",
 };
 
-function classesFor(variant: ButtonVariant, size: ButtonSize, className?: string) {
+export function buttonClasses(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+  className?: string,
+) {
   return [BASE, VARIANTS[variant], SIZES[size], className].filter(Boolean).join(" ");
 }
 
@@ -119,7 +123,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={classesFor(variant, size, className)}
+      className={buttonClasses(variant, size, className)}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
@@ -141,5 +145,5 @@ export function ButtonLink({
   className,
   ...props
 }: ButtonLinkProps) {
-  return <Link className={classesFor(variant, size, className)} {...props} />;
+  return <Link className={buttonClasses(variant, size, className)} {...props} />;
 }

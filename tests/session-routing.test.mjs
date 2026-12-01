@@ -15,12 +15,17 @@ function fixture({status=200,role='customer',active=true,token='valid',error=fal
  modules['@/lib/permissions']=load('src/lib/permissions.ts');
  modules['@/lib/mock-staff-data']={USE_MOCKS:false};
  modules['jose']={jwtVerify:async()=>{if(token==='expired')throw Error('expired');return{payload:{role:'customer'}};}};
- const response=(status,path,options)=>({status,path,options,deleted:[],cookies:{delete(name){this.owner.deleted.push(name);}}});
+ const response=(status,path,options,init)=>({status,path,options,headers:new Headers(init?.headers),deleted:[],cookies:{delete(name){this.owner.deleted.push(name);}}});
  const wrap=r=>{r.cookies.owner=r;return r;};
- modules['next/server']={NextResponse:{redirect:url=>wrap(response(307,url.pathname+url.search)),next:options=>wrap(response(200,null,options))}};
+ class MockNextResponse{
+  constructor(_body,init){return wrap(response(init?.status??200,null,undefined,init));}
+  static redirect(url){return wrap(response(307,url.pathname+url.search));}
+  static next(options){return wrap(response(200,null,options));}
+ }
+ modules['next/server']={NextResponse:MockNextResponse};
  if(fs.existsSync(new URL('src/lib/session.ts',root)))modules['@/lib/session']=load('src/lib/session.ts');
  const proxy=load('src/proxy.ts').proxy;
- return{calls,modules,load,async visit(path){const url=new URL(path,'http://localhost');url.clone=()=>new URL(url);return proxy({headers:new Headers(),nextUrl:url,cookies:{get:()=>token?{value:token}:undefined}});}};
+ return{calls,modules,load,async visit(path,{method='GET',headers=new Headers()}={}){const url=new URL(path,'http://localhost');url.clone=()=>new URL(url);return proxy({method,headers,nextUrl:url,cookies:{get:()=>token?{value:token}:undefined}});}};
 }
 test('temporary server, rate-limit and network failures do not become login redirects',async()=>{
  for(const options of [{status:503},{status:500},{status:429},{error:true}]){const f=fixture(options);const r=await f.visit('/menu?q=latte&page=2');assert(r.path?.startsWith('/session-unavailable?'),JSON.stringify({options,path:r.path}));assert.equal(r.deleted.length,0);assert(new URL(r.path,'http://localhost').searchParams.get('next').includes('q=latte'));}
@@ -65,4 +70,73 @@ test('session recovery rejects external or authentication-loop return destinatio
 test('anonymous visitors can browse menu pages and details while cart and checkout stay protected',async()=>{
  const f=fixture({token:null});for(const path of ['/menu','/menu?page=2','/menu/test-item'])assert.equal((await f.visit(path)).status,200);
  assert.equal(f.calls.length,0);for(const path of ['/cart','/checkout','/orders','/profile','/favorites'])assert((await f.visit(path)).path.startsWith('/login?'));
+});
+
+test('server action POST redirects use Next x-action-redirect protocol instead of HTTP 307',async()=>{
+ const actionHeaders=()=>new Headers({'next-action':'abc123'});
+
+ const expired=await fixture({status:401}).visit('/orders',{method:'POST',headers:actionHeaders()});
+ assert.equal(expired.status,200);
+ assert.equal(expired.headers.get('content-type'),'text/plain');
+ assert.equal(expired.headers.get('x-action-redirect'),'/login?next=%2Forders;replace');
+ assert(expired.deleted.includes('token'));
+
+ const outage=await fixture({status:503}).visit('/menu',{method:'POST',headers:actionHeaders()});
+ assert.equal(outage.status,200);
+ assert.equal(outage.headers.get('content-type'),'text/plain');
+ assert.equal(outage.headers.get('x-action-redirect'),'/session-unavailable?next=%2Fmenu;replace');
+
+ const mismatch=await fixture({role:'admin',permissions:['orders.view']}).visit('/staff',{method:'POST',headers:actionHeaders()});
+ assert.equal(mismatch.status,200);
+ assert.equal(mismatch.headers.get('content-type'),'text/plain');
+ assert.equal(mismatch.headers.get('x-action-redirect'),'/admin/orders;replace');
+});
+
+test('connection interrupted and RetryButton force full browser reload without click limits',async()=>{
+ const h=(type,props,...children)=>({type,props:props??{},children});
+ const findAll=(node,pred)=>{
+  if(!node||typeof node!=='object')return[];
+  const out=pred(node)?[node]:[];
+  for(const child of node.children??[])out.push(...findAll(child,pred));
+  return out;
+ };
+ const compileTsx=file=>ts.transpileModule(fs.readFileSync(new URL(file,root),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.React,jsxFactory:'h'}}).outputText;
+ const f=fixture();
+ const buttonExports={buttonClasses:(v,s,c)=>`btn-${v}-${s} ${c??''}`,Button:props=>h('button',props),ButtonLink:props=>h('NextLink',props)};
+ const sessionPageExports={};
+ vm.runInNewContext(compileTsx('src/app/session-unavailable/page.tsx'),{
+  exports:sessionPageExports,
+  h,
+  React:{createElement:h},
+  require(name){
+   if(name==='@/components/ui/button')return buttonExports;
+   if(name==='@/lib/session')return f.modules['@/lib/session'];
+   throw Error(name);
+  },
+ });
+ const tree=await sessionPageExports.default({searchParams:Promise.resolve({next:'/orders?tab=active'})});
+ const anchors=findAll(tree,n=>n.type==='a');
+ assert.equal(anchors.length,1);
+ assert.equal(anchors[0].props.href,'/orders?tab=active');
+ assert.equal(anchors[0].props['data-click-limit'],'off');
+ assert.equal(findAll(tree,n=>n.type==='NextLink').length,0);
+
+ let reloaded=0,assigned=null;
+ const retryExports={};
+ vm.runInNewContext(compileTsx('src/components/ui/retry-button.tsx'),{
+  exports:retryExports,
+  h,
+  React:{createElement:h},
+  window:{location:{reload(){reloaded+=1;},assign(u){assigned=u;}}},
+  require(name){if(name==='./button')return buttonExports;throw Error(name);},
+ });
+ const reloadBtn=retryExports.RetryButton({});
+ assert.equal(reloadBtn.props['data-click-limit'],'off');
+ reloadBtn.props.onClick();
+ assert.equal(reloaded,1);
+
+ const assignBtn=retryExports.RetryButton({href:'/orders'});
+ assert.equal(assignBtn.props['data-click-limit'],'off');
+ assignBtn.props.onClick();
+ assert.equal(assigned,'/orders');
 });

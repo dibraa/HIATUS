@@ -26,6 +26,18 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
   requestHeaders.set("x-session-return-to", request.nextUrl.pathname + request.nextUrl.search);
 
+  const isServerAction = request.method === "POST" && request.headers.has("next-action");
+  const redirectTo = (url: URL) =>
+    isServerAction
+      ? new NextResponse(null, {
+          status: 200,
+          headers: {
+            "content-type": "text/plain",
+            "x-action-redirect": `${url.pathname}${url.search};replace`,
+          },
+        })
+      : NextResponse.redirect(url);
+
   const path = request.nextUrl.pathname;
   const wantsAdmin = path.startsWith(ADMIN_PREFIX);
   const wantsStaff = path.startsWith(STAFF_PREFIX);
@@ -54,7 +66,7 @@ export async function proxy(request: NextRequest) {
         url.pathname = "/session-unavailable";
         url.search = "";
         url.searchParams.set("next", sessionReturnTo(path + request.nextUrl.search));
-        return NextResponse.redirect(url);
+        return redirectTo(url);
       }
       if (session.status === "authenticated") {
         role = session.account.role;
@@ -74,7 +86,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = role === "customer" ? "/" : firstAllowed(role, permissions);
     url.search = "";
-    return NextResponse.redirect(url);
+    return redirectTo(url);
   }
 
   const access = role ? { role, isActive } : null;
@@ -90,42 +102,42 @@ export async function proxy(request: NextRequest) {
     url.pathname = "/login";
     url.search = "";
     url.searchParams.set("next", path + request.nextUrl.search);
-    return finish(NextResponse.redirect(url));
+    return finish(redirectTo(url));
   }
 
   if (wantsCustomerArea && isStaff(access)) {
     const url = request.nextUrl.clone();
     url.pathname = firstAllowed(role!, permissions);
     url.search = "";
-    return NextResponse.redirect(url);
+    return redirectTo(url);
   }
 
   if (wantsAdmin && !isAdmin(access)) {
     const url = request.nextUrl.clone();
     url.pathname = isStaff(access) ? STAFF_PREFIX : "/";
     url.searchParams.set("denied", "admin");
-    return NextResponse.redirect(url);
+    return redirectTo(url);
   }
 
   if (wantsStaff && isAdmin(access)) {
     const url = request.nextUrl.clone();
     url.pathname = path.startsWith("/staff/pos/receipt/") ? "/admin/orders/" + path.split("/").pop() + "/receipt" : firstAllowed(role!, permissions);
     url.search = "";
-    return NextResponse.redirect(url);
+    return redirectTo(url);
   }
 
   if (wantsStaff && !isStaff(access)) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.searchParams.set("denied", "staff");
-    return NextResponse.redirect(url);
+    return redirectTo(url);
   }
 
   if (role && (wantsAdmin || wantsStaff) && !path.startsWith("/staff/pos/receipt") && pagePermission(path, request.nextUrl.searchParams.get("view") || "").some(key => !key.split("|").some(option => permissions.includes(option)))) {
     const url = request.nextUrl.clone();
     url.pathname = firstAllowed(role, permissions);
     url.search = "";
-    return NextResponse.redirect(url);
+    return redirectTo(url);
   }
   return finish(NextResponse.next({ request: { headers: requestHeaders } }));
 }
